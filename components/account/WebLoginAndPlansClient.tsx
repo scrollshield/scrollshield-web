@@ -13,6 +13,7 @@ import {
   UserCheck,
   AlertCircle,
 } from 'lucide-react';
+import { getInitialBackendBaseUrl, resolveBackendBaseUrl } from '@/lib/backendUrl';
 
 interface Entitlement {
   status: 'TRIAL_PENDING' | 'TRIAL_ACTIVE' | 'PRO_ACTIVE' | 'EXPIRED';
@@ -47,13 +48,11 @@ interface PlanItem {
   features: string[] | null;
 }
 
-const DEFAULT_API = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
 const USER_TOKEN_KEY = 'scrollshield_user_token';
-const USER_API_KEY = 'scrollshield_user_api';
 
 export function WebLoginAndPlansClient() {
   const [mounted, setMounted] = useState(false);
-  const [apiBase, setApiBase] = useState(DEFAULT_API);
+  const [apiBase, setApiBase] = useState(() => getInitialBackendBaseUrl());
   const [token, setToken] = useState('');
   const [user, setUser] = useState<UserInfo | null>(null);
   const [entitlement, setEntitlement] = useState<Entitlement | null>(null);
@@ -73,11 +72,20 @@ export function WebLoginAndPlansClient() {
   const [successMsg, setSuccessMsg] = useState('');
 
   useEffect(() => {
-    const savedToken = localStorage.getItem(USER_TOKEN_KEY) || '';
-    const savedApi = localStorage.getItem(USER_API_KEY) || DEFAULT_API;
-    setApiBase(savedApi);
-    if (savedToken) setToken(savedToken);
-    setMounted(true);
+    let active = true;
+    (async () => {
+      const resolvedApi = await resolveBackendBaseUrl();
+      if (!active) return;
+      const savedToken = localStorage.getItem(USER_TOKEN_KEY) || '';
+      // Remove any legacy stale local API override so local IP changes & Netlify work automatically
+      localStorage.removeItem('scrollshield_user_api');
+      setApiBase(resolvedApi);
+      if (savedToken) setToken(savedToken);
+      setMounted(true);
+    })();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const loadPlans = useCallback(async (baseUrl: string) => {
@@ -144,7 +152,6 @@ export function WebLoginAndPlansClient() {
     setBusy(true);
     try {
       const clean = apiBase.trim().replace(/\/+$/, '');
-      localStorage.setItem(USER_API_KEY, clean);
       const res = await fetch(`${clean}/api/auth/email/request-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
