@@ -50,27 +50,32 @@ export default function FAQPage() {
           </div>
 
           <div className="flex flex-wrap gap-2 pt-1">
-            {categories.map(cat => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
-                  selectedCategory === cat.id
-                    ? 'bg-sage text-bg-primary font-semibold shadow-md'
-                    : 'bg-surface-primary text-text-secondary hover:text-text-primary border border-surface-border'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
+            {categories.map(cat => {
+              const active = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
+                    active
+                      ? 'bg-sage text-bg-primary font-semibold shadow-md'
+                      : 'bg-surface-primary text-text-secondary hover:text-text-primary border border-surface-border'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
         {/* FAQ Accordion List */}
         <div className="space-y-4">
           {filteredFaqs.length === 0 ? (
-            <div className="p-8 text-center bg-surface-primary rounded-2xl border border-surface-border text-text-muted text-sm">
-              No matching questions found for "{searchQuery}". Try a different search term.
+            <div className="card-surface p-8 text-center text-text-muted text-sm">
+              No matching questions found for &ldquo;{searchQuery}&rdquo;. Try a different search term.
             </div>
           ) : (
             filteredFaqs.map(item => {
@@ -78,11 +83,15 @@ export default function FAQPage() {
               return (
                 <div
                   key={item.id}
-                  className="bg-surface-primary rounded-2xl border border-surface-border overflow-hidden transition-colors"
+                  className={`card-surface overflow-hidden transition-colors ${
+                    isOpen ? 'border-sage/40' : 'hover:border-sage/30'
+                  }`}
                 >
                   <button
+                    type="button"
+                    aria-expanded={isOpen}
                     onClick={() => setOpenId(isOpen ? null : item.id)}
-                    className="w-full text-left p-5 font-medium text-text-primary flex items-center justify-between gap-4 hover:text-sage transition-colors"
+                    className="w-full text-left p-5 font-medium text-text-primary flex items-center justify-between gap-4 hover:text-sage transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sage"
                   >
                     <span className="text-base font-semibold">{item.question}</span>
                     <ChevronDown
@@ -93,7 +102,7 @@ export default function FAQPage() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 pb-5 text-sm text-text-secondary leading-relaxed border-t border-surface-border/40 pt-3 animate-in fade-in duration-150">
+                    <div className="px-5 pb-5 text-sm text-text-secondary leading-relaxed border-t border-surface-border/40 pt-3.5 animate-in fade-in duration-150">
                       {item.answer}
                     </div>
                   )}

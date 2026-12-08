@@ -3,19 +3,32 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, User } from 'lucide-react';
 import { ApkDownloadButton, PlayStoreButton } from '@/components/ui/Buttons';
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [loggedInEmail, setLoggedInEmail] = useState('');
 
   useEffect(() => {
+    const syncAuth = () => {
+      const tok = localStorage.getItem('scrollshield_user_token');
+      const em = localStorage.getItem('scrollshield_user_email') || '';
+      setLoggedInEmail(tok ? em : '');
+    };
+    syncAuth();
+    window.addEventListener('scrollshield-auth-change', syncAuth);
+    window.addEventListener('storage', syncAuth);
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scrollshield-auth-change', syncAuth);
+      window.removeEventListener('storage', syncAuth);
+    };
   }, []);
 
   const navLinks = [
@@ -66,6 +79,13 @@ export function Navbar() {
 
           {/* Right CTAs */}
           <div className="hidden lg:flex items-center gap-3">
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-primary border border-surface-border hover:border-sage/50 text-xs font-mono text-text-primary transition-colors"
+            >
+              <User className="w-3.5 h-3.5 text-sage" />
+              <span>{loggedInEmail ? 'My Plan' : 'Login'}</span>
+            </Link>
             <PlayStoreButton size="md" />
             <ApkDownloadButton size="md" variant="hero" />
           </div>
@@ -123,6 +143,13 @@ export function Navbar() {
           </nav>
 
           <div className="pt-2 flex flex-col gap-3">
+            <Link
+              href="/login"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full py-3 rounded-xl bg-surface-primary border border-surface-border text-center text-sm font-mono font-bold text-sage"
+            >
+              {loggedInEmail ? 'My Account & Plan' : 'Login / Upgrade Plan'}
+            </Link>
             <ApkDownloadButton size="lg" variant="hero" className="w-full justify-center" />
             <PlayStoreButton size="lg" className="w-full justify-center" />
           </div>

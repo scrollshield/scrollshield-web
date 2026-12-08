@@ -1,11 +1,12 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ApkDownloadButton, PlayStoreButton, CopyChecksumButton } from '@/components/ui/Buttons';
 import { SCROLLSHIELD_RELEASE } from '@/lib/config/release';
 import { InstallGuide } from '@/components/sections/InstallGuide';
-import { ShieldCheck, Download, Smartphone, QrCode, CheckCircle2, Lock, AlertTriangle } from 'lucide-react';
+import { ShieldCheck, Download, Smartphone, CheckCircle2, Lock, AlertTriangle } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Download ScrollShield for Android — APK & Google Play',
@@ -27,12 +28,17 @@ export default function DownloadPage() {
         {/* Main 2-Column Hub */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16 max-w-6xl mx-auto">
           
-          {/* Left Column: Download Actions & QR */}
-          <div className="lg:col-span-6 bg-surface-primary p-6 md:p-8 rounded-3xl border border-surface-border space-y-6 shadow-card-raised">
+          {/* Left Column: Download Actions & Verification Link */}
+          <div className="lg:col-span-6 card-preview p-6 md:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-surface-border pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-sage/20 border border-sage/40 flex items-center justify-center text-sage font-bold text-lg">
-                  🛡️
+                <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-sage/40 shrink-0">
+                  <Image
+                    src="/brand/scrollshield-icon-64.png"
+                    alt="ScrollShield Icon"
+                    fill
+                    className="object-cover"
+                  />
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-text-primary">ScrollShield for Android</h3>
@@ -49,7 +55,7 @@ export default function DownloadPage() {
               <PlayStoreButton size="lg" className="w-full justify-center" />
             </div>
 
-            <div className="p-4 rounded-xl bg-surface-secondary border border-surface-border text-xs text-text-secondary space-y-2">
+            <div className="card-inset p-4 text-xs text-text-secondary space-y-2">
               <div className="flex items-center gap-2 text-text-primary font-semibold">
                 <ShieldCheck className="w-4 h-4 text-sage" />
                 <span>Direct Install Flow</span>
@@ -59,29 +65,26 @@ export default function DownloadPage() {
               </p>
             </div>
 
-            {/* Desktop Desktop -> Mobile QR Code */}
-            <div className="p-4 rounded-xl bg-surface-raised border border-surface-border flex items-center gap-4">
-              <div className="w-16 h-16 bg-white rounded-lg p-1.5 flex items-center justify-center shrink-0 border border-surface-border">
-                {/* Visual SVG QR Representation encoding official URL */}
-                <div className="w-full h-full bg-[#080806] rounded flex items-center justify-center text-[8px] font-mono text-sage text-center p-1 font-bold">
-                  QR: /download
-                </div>
-              </div>
-              <div className="space-y-1 text-xs">
+            {/* Direct Mobile URL & Verification Guide Link */}
+            <div className="card-inset p-4 space-y-2 text-xs">
+              <div className="flex items-center justify-between">
                 <div className="font-bold text-text-primary flex items-center gap-1.5">
-                  <QrCode className="w-3.5 h-3.5 text-sage" />
-                  <span>Scan to Download on Phone</span>
+                  <Smartphone className="w-3.5 h-3.5 text-sage" />
+                  <span>Direct Mobile URL & Checksum Verification</span>
                 </div>
-                <p className="text-text-muted text-[11px] leading-tight">
-                  Visiting on desktop? Scan to open <span className="font-mono text-text-secondary">scrollshield.peerlynk.com/download</span> directly on your Android phone.
-                </p>
+                <Link href="/verify-download" className="font-mono text-sage hover:underline font-semibold">
+                  Verify Guide →
+                </Link>
               </div>
+              <p className="text-text-muted text-[11px] leading-relaxed">
+                Visiting on desktop? Open <span className="font-mono text-text-secondary">scrollshield.peerlynk.com/download</span> directly on your Android phone, or follow our <Link href="/verify-download" className="text-sage hover:underline">SHA-256 verification guide</Link> to confirm package integrity.
+              </p>
             </div>
 
           </div>
 
           {/* Right Column: Advanced Technical Verification Card */}
-          <div className="lg:col-span-6 bg-surface-primary p-6 md:p-8 rounded-3xl border border-surface-border space-y-6 shadow-card-raised">
+          <div className="lg:col-span-6 card-preview p-6 md:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-surface-border pb-4">
               <h3 className="text-lg font-bold text-text-primary">Verification Details</h3>
               <span className="text-xs font-mono text-sand bg-sand/10 px-2.5 py-0.5 rounded-full border border-sand/20">
@@ -108,7 +111,7 @@ export default function DownloadPage() {
               </div>
               <div className="flex justify-between py-2 border-b border-surface-border/50">
                 <span className="text-text-muted">File Size</span>
-                <span className="text-text-primary">{(SCROLLSHIELD_RELEASE.apkSizeBytes / (1024 * 1024)).toFixed(2)} MB</span>
+                <span className="text-text-primary">{(SCROLLSHIELD_RELEASE.apkSizeBytes / (1024 * 1024)).toFixed(2)} MB ({SCROLLSHIELD_RELEASE.apkSizeBytes.toLocaleString()} bytes)</span>
               </div>
               <div className="flex justify-between py-2 border-b border-surface-border/50">
                 <span className="text-text-muted">Minimum Android</span>
@@ -132,7 +135,10 @@ export default function DownloadPage() {
 
               {/* Certificate Fingerprint */}
               <div className="py-2 space-y-1.5">
-                <div className="text-text-muted">Release Certificate SHA-256</div>
+                <div className="flex items-center justify-between text-text-muted">
+                  <span>APK Signer Certificate SHA-256</span>
+                  <CopyChecksumButton checksum={SCROLLSHIELD_RELEASE.signingCertificateSha256} />
+                </div>
                 <div className="p-2.5 rounded-xl bg-bg-primary text-[10px] text-text-secondary font-mono break-all border border-surface-border">
                   {SCROLLSHIELD_RELEASE.signingCertificateSha256}
                 </div>

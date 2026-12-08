@@ -11,21 +11,26 @@ export function TrustStrip() {
   ];
 
   return (
-    <section className="bg-bg-secondary border-y border-surface-border py-8">
+    <section className="bg-bg-secondary border-y border-surface-border py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {pillars.map((p, idx) => {
             const Icon = p.icon;
             return (
-              <div key={idx} className="flex flex-col items-center space-y-2 p-2">
-                <div className="w-8 h-8 rounded-lg bg-surface-primary border border-sage/30 flex items-center justify-center text-sage">
+              <div
+                key={idx}
+                className="card-surface p-4 flex items-start sm:flex-col sm:items-center sm:text-center gap-3 sm:gap-2.5"
+              >
+                <div className="w-9 h-9 rounded-xl bg-surface-secondary border border-sage/30 flex items-center justify-center text-sage shrink-0">
                   <Icon className="w-4 h-4" />
                 </div>
-                <div className="text-xs font-mono font-bold text-text-primary tracking-wider">
-                  {p.title}
-                </div>
-                <div className="text-[11px] text-text-muted">
-                  {p.description}
+                <div className="space-y-1 min-w-0">
+                  <div className="text-xs font-mono font-bold text-text-primary tracking-wider">
+                    {p.title}
+                  </div>
+                  <div className="text-xs text-text-muted leading-relaxed">
+                    {p.description}
+                  </div>
                 </div>
               </div>
             );

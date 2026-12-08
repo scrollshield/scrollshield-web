@@ -1,3 +1,5 @@
+import { SCROLLSHIELD_RELEASE } from '@/lib/config/release';
+
 export interface ReleaseNote {
   version: string;
   releaseDate: string;
@@ -11,8 +13,8 @@ export interface ReleaseNote {
 
 export const CHANGELOG_DATA: ReleaseNote[] = [
   {
-    version: '1.0.0',
-    releaseDate: 'September 2026',
+    version: SCROLLSHIELD_RELEASE.versionName,
+    releaseDate: SCROLLSHIELD_RELEASE.releaseDate,
     badge: 'Initial Production Release',
     highlights: [
       'Official public launch of ScrollShield for Android',
@@ -30,7 +32,7 @@ export const CHANGELOG_DATA: ReleaseNote[] = [
     fixes: [
       'Initial release stability and low-latency background execution',
     ],
-    apkFilename: 'ScrollShield-v1.0.0.apk',
-    apkSizeMb: '119.97 MB',
+    apkFilename: SCROLLSHIELD_RELEASE.apkFilename,
+    apkSizeMb: `${(SCROLLSHIELD_RELEASE.apkSizeBytes / (1024 * 1024)).toFixed(2)} MB`,
   },
 ];

@@ -90,50 +90,61 @@ export function PinnedPhoneStory() {
         </div>
 
         {/* 2-Column Pinned Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           
           {/* Left Text Steps Column */}
-          <div className="lg:col-span-6 space-y-32 py-12">
+          <div className="lg:col-span-6 space-y-5 lg:space-y-24 py-4 lg:py-12">
             {STORY_STEPS.map((step, index) => {
               const Icon = step.icon;
               const isActive = activeStep === index;
               return (
-                <div
+                <button
                   key={step.id}
                   id={`story-step-${index}`}
-                  className={`p-8 rounded-3xl transition-all duration-500 border ${
+                  type="button"
+                  onClick={() => setActiveStep(index)}
+                  className={`w-full text-left p-6 sm:p-8 rounded-3xl transition-all duration-300 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
                     isActive
-                      ? 'bg-surface-primary border-sage/50 shadow-card-raised scale-[1.02]'
-                      : 'bg-surface-primary/40 border-surface-border/40 opacity-50'
+                      ? 'bg-gradient-to-b from-surface-secondary/95 to-surface-primary border-sage/50 shadow-card-elevated'
+                      : 'bg-surface-primary/60 border-surface-border/60 opacity-65 hover:opacity-95 hover:border-surface-border'
                   }`}
                 >
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                      isActive ? 'bg-sage/20 text-sage border border-sage/40' : 'bg-surface-secondary text-text-muted'
-                    }`}>
-                      <Icon className="w-5 h-5" />
+                  <div className="flex items-center justify-between gap-3 mb-4">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                        isActive ? 'bg-sage/20 text-sage border border-sage/40' : 'bg-surface-secondary text-text-muted border border-surface-border'
+                      }`}>
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-xs font-mono uppercase tracking-wider text-sage font-bold truncate">
+                        {step.subtitle}
+                      </span>
                     </div>
-                    <span className="text-xs font-mono uppercase tracking-wider text-sage font-bold">
-                      {step.subtitle}
+                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono border shrink-0 ${
+                      isActive
+                        ? 'bg-sage/15 text-sage border-sage/30'
+                        : 'bg-bg-primary/60 text-text-muted border-surface-border'
+                    }`}>
+                      Step 0{index + 1}
                     </span>
                   </div>
-                  <h3 className="text-2xl font-bold text-text-primary mb-3">{step.title}</h3>
+                  <h3 className="text-xl sm:text-2xl font-bold text-text-primary mb-2.5">{step.title}</h3>
                   <p className="text-sm text-text-secondary leading-relaxed">{step.description}</p>
-                </div>
+                </button>
               );
             })}
           </div>
 
           {/* Right Sticky Phone Column */}
-          <div className="lg:col-span-6 sticky top-28 flex justify-center lg:justify-end">
+          <div className="lg:col-span-6 lg:sticky lg:top-28 flex justify-center lg:justify-end">
             <div className="relative">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeStep}
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.97 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 1.05 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  exit={{ opacity: 0, scale: 1.02 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <PhoneMockup
                     initialScreen={STORY_STEPS[activeStep].screen}

@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 import '@/styles/globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { WebVisitTracker } from '@/components/layout/WebVisitTracker';
 import { MobileStickyCTA } from '@/components/ui/MobileStickyCTA';
 import { SmoothScrollProvider } from '@/components/ui/SmoothScrollProvider';
 import { ScrollProgress } from '@/components/ui/ScrollProgress';
@@ -108,6 +109,7 @@ export default function RootLayout({
       </head>
       <body className="bg-bg-primary text-text-primary antialiased min-h-screen flex flex-col overflow-x-hidden">
         <SmoothScrollProvider>
+          <WebVisitTracker />
           <ScrollProgress />
           <Navbar />
           <main className="flex-1">{children}</main>

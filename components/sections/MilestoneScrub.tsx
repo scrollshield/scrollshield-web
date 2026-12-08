@@ -3,7 +3,8 @@
 import React, { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Compass, Eye, ShieldAlert, Sparkles } from 'lucide-react';
+import { Compass } from 'lucide-react';
+import { getPrefersReducedMotion } from '@/lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,8 +22,13 @@ export function MilestoneScrub() {
   const lineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const line = lineRef.current;
+    if (getPrefersReducedMotion()) {
+      if (line) line.style.height = '100%';
+      return;
+    }
+
     const ctx = gsap.context(() => {
-      const line = lineRef.current;
       if (!line) return;
 
       gsap.to(line, {
@@ -70,16 +76,16 @@ export function MilestoneScrub() {
         <div className="relative max-w-3xl mx-auto py-8">
           
           {/* Background Track Line */}
-          <div className="absolute left-6 sm:left-1/2 top-0 bottom-0 w-1 bg-surface-border -translate-x-1/2 rounded-full" />
+          <div className="absolute left-6 sm:left-1/2 top-0 bottom-0 w-1 bg-surface-border -translate-x-1/2 rounded-full z-0" />
           
           {/* Animated Scrub Progress Line */}
           <div
             ref={lineRef}
-            className="absolute left-6 sm:left-1/2 top-0 w-1 bg-gradient-to-b from-sage via-sand to-rose-500 -translate-x-1/2 rounded-full h-0 shadow-glow-sage"
+            className="absolute left-6 sm:left-1/2 top-0 w-1 bg-gradient-to-b from-sage via-sand to-rose-500 -translate-x-1/2 rounded-full h-0 shadow-glow-sage z-0"
           />
 
           {/* Milestone Items */}
-          <div className="space-y-16">
+          <div className="relative z-10 space-y-12 sm:space-y-16">
             {MILESTONES.map((item, index) => {
               const isEven = index % 2 === 0;
               return (
@@ -88,18 +94,20 @@ export function MilestoneScrub() {
                   id={`milestone-node-${item.count}`}
                   className="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 transition-all duration-300"
                 >
-                  {/* Center Node Badge */}
-                  <div className="absolute left-6 sm:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center">
-                    <div className={`w-12 h-12 rounded-2xl border-2 flex items-center justify-center font-mono font-bold text-sm shadow-xl transition-transform duration-300 ${item.color} ${item.glow}`}>
+                  {/* Center Node Badge (Opaque backing so vertical line stays underneath) */}
+                  <div className="absolute left-6 sm:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center rounded-2xl bg-bg-secondary">
+                    <div className={`milestone-badge w-12 h-12 rounded-2xl border-2 flex items-center justify-center font-mono font-bold text-sm shadow-xl transition-transform duration-300 ${item.color} ${item.glow}`}>
                       {item.count}
                     </div>
                   </div>
 
                   {/* Content Card (Alternating Left / Right) */}
                   <div className={`w-full sm:w-[42%] pl-16 sm:pl-0 ${isEven ? 'sm:text-right sm:pr-8' : 'sm:ml-auto sm:pl-8'}`}>
-                    <div className="p-6 rounded-2xl bg-surface-primary border border-surface-border shadow-card-raised space-y-2 hover:border-sage/40 transition-colors">
-                      <div className="text-xs font-mono font-bold text-sage">{item.label}</div>
-                      <h4 className="text-lg font-bold text-text-primary">{item.count} Gestures Milestone</h4>
+                    <div className="card-interactive p-5 sm:p-6 space-y-2">
+                      <div className={`flex items-center gap-2 ${isEven ? 'sm:justify-end' : 'justify-start'}`}>
+                        <span className="text-[11px] font-mono font-semibold text-sage uppercase tracking-wider">{item.label}</span>
+                      </div>
+                      <h4 className="text-lg font-bold text-text-primary tracking-tight">{item.count} Gestures Milestone</h4>
                       <p className="text-xs text-text-secondary leading-relaxed">{item.text}</p>
                     </div>
                   </div>

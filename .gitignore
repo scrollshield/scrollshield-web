@@ -1,4 +1,4 @@
-# dependencies
+# Dependencies
 node_modules/
 /node_modules
 /.pnp
@@ -9,47 +9,48 @@ node_modules/
 .yarn/install-state.gz
 .pnp.cjs
 
-# large binaries & APK downloads
+# Large binaries & APK/AAB downloads
 *.apk
+*.aab
 public/downloads/
 
-# testing
+# Testing
 /coverage
 
-# next.js
+# Next.js
 /.next/
 /out/
-
-# production
 /build
 
-# debug
+# Debug & Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+*.log
+.eslintcache
 
-# local env files
+# Environment & Secrets
+.env
+.env.local
 .env*.local
 .env.development.local
 .env.test.local
 .env.production.local
+!.env.example
+*.pem
 
-# vercel
-.vercel
+# Hosting
+.vercel/
+.netlify/
 
-# typescript
+# TypeScript
 *.tsbuildinfo
 
 # OS & Editor files
 .DS_Store
-*.pem
 Thumbs.db
 .vscode/
 .idea/
 *.swp
 *.swo
-
-# Temporary & Log files
-*.log
-.eslintcache

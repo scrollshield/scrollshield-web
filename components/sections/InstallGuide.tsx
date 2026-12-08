@@ -49,18 +49,18 @@ export function InstallGuide() {
           return (
             <div
               key={item.step}
-              className="bg-surface-primary p-5 rounded-2xl border border-surface-border space-y-3 relative"
+              className="card-interactive p-5 sm:p-6 space-y-3.5 relative overflow-hidden group"
             >
               <div className="flex items-center justify-between">
-                <span className="w-8 h-8 rounded-lg bg-surface-secondary border border-sage/40 flex items-center justify-center font-mono font-bold text-xs text-sage">
-                  {item.step}
+                <span className="px-2.5 py-1 rounded-lg bg-sage/10 border border-sage/30 font-mono font-bold text-xs text-sage">
+                  Step 0{item.step}
                 </span>
-                <div className="w-8 h-8 rounded-lg bg-surface-secondary border border-surface-border flex items-center justify-center text-text-muted">
+                <div className="w-9 h-9 rounded-xl bg-surface-secondary border border-white/[0.08] flex items-center justify-center text-text-secondary group-hover:text-sage group-hover:border-sage/35 transition-colors">
                   <Icon className="w-4 h-4" />
                 </div>
               </div>
 
-              <h3 className="text-base font-bold text-text-primary">
+              <h3 className="text-base font-bold text-text-primary tracking-tight">
                 {item.title}
               </h3>
 
@@ -72,7 +72,7 @@ export function InstallGuide() {
         })}
       </div>
 
-      <div className="p-4 rounded-xl bg-surface-raised border border-surface-border text-xs text-text-muted leading-relaxed">
+      <div className="card-inset p-4 text-xs text-text-secondary leading-relaxed">
         <strong className="text-text-primary">Play Protect Note:</strong> Android may display a standard security confirmation when installing apps outside Google Play. This is normal for direct APK installation. You do not need to disable Play Protect globally.
       </div>
     </div>

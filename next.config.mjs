@@ -33,6 +33,19 @@ const nextConfig = {
           },
         ],
       },
+      {
+        source: '/downloads/:filename*.apk',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'application/vnd.android.package-archive',
+          },
+          {
+            key: 'Content-Disposition',
+            value: 'attachment',
+          },
+        ],
+      },
     ];
   },
 };

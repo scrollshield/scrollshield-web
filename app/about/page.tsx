@@ -23,7 +23,7 @@ export default function AboutPage() {
           description="Phones are useful. Infinite feeds are useful too — until the choice to keep scrolling disappears. ScrollShield exists to add a moment of awareness back into that loop."
         />
 
-        <div className="bg-surface-primary p-6 md:p-10 rounded-3xl border border-surface-border space-y-6 text-sm text-text-secondary leading-relaxed">
+        <div className="card-preview p-6 md:p-10 space-y-6 text-sm text-text-secondary leading-relaxed">
           <h2 className="text-2xl font-extrabold text-text-primary">
             Restoring Intentionality to Modern Feeds
           </h2>
@@ -35,14 +35,14 @@ export default function AboutPage() {
           </p>
 
           <div className="pt-4 border-t border-surface-border grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div className="p-4 rounded-xl bg-surface-secondary border border-surface-border space-y-1">
+            <div className="card-inset p-4 space-y-1">
               <div className="font-bold text-text-primary flex items-center gap-1.5">
                 <Shield className="w-4 h-4 text-sage" />
                 <span>Protection for Your Attention</span>
               </div>
               <p className="text-text-muted">Not medical therapy, ADHD treatment, or mental-health claims. Simply practical attention awareness.</p>
             </div>
-            <div className="p-4 rounded-xl bg-surface-secondary border border-surface-border space-y-1">
+            <div className="card-inset p-4 space-y-1">
               <div className="font-bold text-text-primary flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-sand" />
                 <span>Built by Peerlynk</span>
@@ -53,7 +53,7 @@ export default function AboutPage() {
         </div>
 
         {/* Available for Android & Google Play Availability Card */}
-        <div className="bg-surface-primary p-6 md:p-8 rounded-3xl border border-surface-border space-y-4 shadow-card-raised">
+        <div className="card-preview p-6 md:p-8 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-surface-border pb-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-sage/20 border border-sage/40 flex items-center justify-center text-sage">
@@ -61,7 +61,7 @@ export default function AboutPage() {
               </div>
               <div>
                 <h3 className="text-base font-bold text-text-primary">Available for Android</h3>
-                <p className="text-xs text-text-muted">Supports Android 8.0 (API 26) and higher</p>
+                <p className="text-xs text-text-muted">Supports {SCROLLSHIELD_RELEASE.minimumAndroidVersion} and higher</p>
               </div>
             </div>
             

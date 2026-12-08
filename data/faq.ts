@@ -1,3 +1,5 @@
+import { PLAY_STORE, SCROLLSHIELD_RELEASE } from '@/lib/config/release';
+
 export interface FAQItem {
   id: string;
   question: string;
@@ -16,13 +18,16 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'play-store-availability',
     question: 'Is ScrollShield available on Google Play?',
     category: 'installation',
-    answer: "ScrollShield's official Google Play listing is prepared at: https://play.google.com/store/apps/details?id=com.scrollshield.peerlynk. Until the listing is live, you can use the official direct APK download from scrollshield.peerlynk.com.",
+    answer:
+      PLAY_STORE.state === 'LIVE'
+        ? `Yes. ScrollShield (${SCROLLSHIELD_RELEASE.packageName}) is available on Google Play at ${PLAY_STORE.url}, and you can also download the official signed APK directly from scrollshield.peerlynk.com/download.`
+        : `ScrollShield's official Google Play listing (${SCROLLSHIELD_RELEASE.packageName}) is coming soon. Until the public store listing is live, you can download and verify the official APK from scrollshield.peerlynk.com/download.`,
   },
   {
     id: 'android-versions',
     question: 'Which Android versions are supported?',
     category: 'technical',
-    answer: 'ScrollShield supports devices running Android 8.0 (API level 26) and newer. It is optimized for modern Android releases, including Android 13, 14, and 15.',
+    answer: `ScrollShield supports devices running ${SCROLLSHIELD_RELEASE.minimumAndroidVersion} and newer. It is optimized for modern Android releases, including Android 13, 14, and 15.`,
   },
   {
     id: 'does-it-block-apps',

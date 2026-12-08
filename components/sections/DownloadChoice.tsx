@@ -2,10 +2,12 @@ import React from 'react';
 import Link from 'next/link';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ApkDownloadButton, PlayStoreButton, CopyChecksumButton } from '@/components/ui/Buttons';
-import { SCROLLSHIELD_RELEASE } from '@/lib/config/release';
+import { SCROLLSHIELD_RELEASE, PLAY_STORE } from '@/lib/config/release';
 import { ShieldCheck, Download, Smartphone, QrCode } from 'lucide-react';
 
 export function DownloadChoiceSection() {
+  const isPlayStoreLive = PLAY_STORE.state === 'LIVE';
+
   return (
     <section id="download" className="py-20 md:py-28 bg-bg-secondary relative border-t border-surface-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -16,7 +18,7 @@ export function DownloadChoiceSection() {
           description="Download the signed release APK directly today or check the Google Play Store status."
         />
 
-        <div className="max-w-4xl mx-auto bg-surface-primary rounded-3xl border border-surface-border p-8 md:p-12 shadow-card-raised space-y-8">
+        <div className="max-w-4xl mx-auto card-preview p-6 sm:p-8 md:p-12 space-y-8">
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             
@@ -42,12 +44,14 @@ export function DownloadChoiceSection() {
               </div>
 
               <p className="text-xs text-text-muted leading-relaxed">
-                Prefer Google Play? Install from the official listing once available. Direct APK downloads are always signed and verified.
+                {isPlayStoreLive
+                  ? 'Prefer Google Play? Install directly from the official Google Play Store listing, or download the verified APK.'
+                  : 'Prefer Google Play? Our official Google Play Store listing is coming soon. Direct APK downloads are signed and verifiable via SHA-256.'}
               </p>
             </div>
 
             {/* Technical Verification Details */}
-            <div className="bg-surface-secondary p-6 rounded-2xl border border-surface-border space-y-4">
+            <div className="card-inset p-5 sm:p-6 space-y-4">
               <div className="text-xs font-mono uppercase tracking-wider text-sage font-semibold">
                 Release Verification Metadata
               </div>

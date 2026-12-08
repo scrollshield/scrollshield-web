@@ -87,15 +87,15 @@ export default function SupportPage() {
           {filteredIssues.map(issue => (
             <div
               key={issue.id}
-              className="bg-surface-primary p-6 rounded-2xl border border-surface-border space-y-2 hover:border-sage/40 transition-colors"
+              className="card-interactive p-5 sm:p-6 space-y-2.5"
             >
-              <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-text-primary">{issue.title}</h3>
-                <span className="text-[10px] font-mono text-sand bg-sand/10 px-2.5 py-0.5 rounded-full border border-sand/20">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-base font-bold text-text-primary tracking-tight">{issue.title}</h3>
+                <span className="text-[10px] font-mono text-sand bg-sand/10 px-2.5 py-0.5 rounded-full border border-sand/20 uppercase tracking-wider">
                   {issue.category}
                 </span>
               </div>
-              <p className="text-xs text-text-secondary leading-relaxed pt-1">
+              <p className="text-xs text-text-secondary leading-relaxed">
                 {issue.desc}
               </p>
             </div>
@@ -103,8 +103,8 @@ export default function SupportPage() {
         </div>
 
         {/* Configurable Support Email Contact Box */}
-        <div className="bg-surface-primary p-6 md:p-8 rounded-3xl border border-surface-border text-center space-y-4">
-          <div className="w-10 h-10 rounded-xl bg-sage/20 border border-sage/40 text-sage flex items-center justify-center mx-auto">
+        <div className="card-preview p-6 md:p-8 text-center space-y-4">
+          <div className="w-11 h-11 rounded-2xl bg-sage/15 border border-sage/35 text-sage flex items-center justify-center mx-auto shadow-inner">
             <Mail className="w-5 h-5" />
           </div>
           <h3 className="text-lg font-bold text-text-primary">Need additional help?</h3>

@@ -21,21 +21,25 @@ export function InsightsSection() {
               {
                 title: 'Today, 7-Day & 30-Day Trends',
                 desc: 'Compare daily forward scroll volume across different days of the week.',
+                badge: '7D / 30D Window',
                 icon: Calendar,
               },
               {
                 title: 'Per-App Scroll Breakdown',
                 desc: 'See exactly which feed apps consume the highest proportion of your attention.',
+                badge: 'App Distribution',
                 icon: PieChart,
               },
               {
                 title: 'Protected Time & Breaks',
                 desc: 'Track time spent under protection and total cooldown break windows completed.',
+                badge: 'Session Log',
                 icon: Clock,
               },
               {
                 title: 'Time-of-Day Insights',
                 desc: 'Identify peak scrolling hours—such as late-night feeds or morning wakeups.',
+                badge: '24H Cadence',
                 icon: BarChart3,
               },
             ].map((stat, idx) => {
@@ -43,19 +47,24 @@ export function InsightsSection() {
               return (
                 <div
                   key={idx}
-                  className="bg-surface-primary p-4 rounded-2xl border border-surface-border flex items-start gap-4 hover:border-sage/40 transition-colors"
+                  className="card-interactive p-4 sm:p-5 flex items-start justify-between gap-4"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-surface-secondary border border-surface-border flex items-center justify-center text-sage shrink-0">
-                    <Icon className="w-5 h-5" />
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-surface-secondary border border-white/[0.08] flex items-center justify-center text-sage shrink-0">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-text-primary mb-1 tracking-tight">
+                        {stat.title}
+                      </h3>
+                      <p className="text-xs text-text-secondary leading-relaxed">
+                        {stat.desc}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-base font-bold text-text-primary mb-1">
-                      {stat.title}
-                    </h3>
-                    <p className="text-xs text-text-secondary leading-relaxed">
-                      {stat.desc}
-                    </p>
-                  </div>
+                  <span className="hidden sm:inline-block text-[10px] font-mono text-text-muted bg-bg-primary/60 px-2.5 py-0.5 rounded-full border border-white/[0.06] shrink-0">
+                    {stat.badge}
+                  </span>
                 </div>
               );
             })}

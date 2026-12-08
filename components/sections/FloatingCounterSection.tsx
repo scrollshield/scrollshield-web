@@ -19,39 +19,51 @@ export function FloatingCounterSection() {
               <span className="text-gradient-brand">before it disappears.</span>
             </h2>
             <p className="text-base text-text-secondary leading-relaxed">
-              The optional floating counter displays your active protected app's forward-scroll count in real time as a subtle floating 🛡️ badge on screen.
+              The optional floating counter displays your active protected app&apos;s forward-scroll count in real time as a subtle floating shield badge on screen.
             </p>
 
-            <div className="space-y-4 pt-2">
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-surface-primary border border-surface-border flex items-center justify-center text-sage shrink-0 mt-0.5">
-                  <Sliders className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-text-primary">100% User-Controlled</h4>
-                  <p className="text-xs text-text-secondary">Turn it on or off anytime with a single toggle in settings.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-surface-primary border border-surface-border flex items-center justify-center text-sand shrink-0 mt-0.5">
-                  <Shield className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-text-primary">Active in Protected Apps Only</h4>
-                  <p className="text-xs text-text-secondary">Only appears when you open apps you explicitly chose to protect.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-surface-primary border border-surface-border flex items-center justify-center text-sage shrink-0 mt-0.5">
-                  <Eye className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-text-primary">Non-Intrusive Design</h4>
-                  <p className="text-xs text-text-secondary">Compact translucent pill that stays quietly out of the way of post content.</p>
-                </div>
-              </div>
+            <div className="space-y-3 pt-2">
+              {[
+                {
+                  title: '100% User-Controlled',
+                  desc: 'Turn it on or off anytime with a single toggle in settings.',
+                  tag: 'Optional Toggle',
+                  icon: Sliders,
+                  tone: 'text-sage',
+                },
+                {
+                  title: 'Active in Protected Apps Only',
+                  desc: 'Only appears when you open apps you explicitly chose to protect.',
+                  tag: 'App-Scoped',
+                  icon: Shield,
+                  tone: 'text-sand',
+                },
+                {
+                  title: 'Non-Intrusive Design',
+                  desc: 'Compact translucent pill that stays quietly out of the way of post content.',
+                  tag: 'Low Friction',
+                  icon: Eye,
+                  tone: 'text-sage',
+                },
+              ].map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <div key={idx} className="card-surface p-4 flex items-start justify-between gap-4 hover:border-sage/35 transition-colors">
+                    <div className="flex items-start gap-3.5">
+                      <div className={`w-9 h-9 rounded-xl bg-surface-secondary border border-white/[0.08] flex items-center justify-center ${item.tone} shrink-0 mt-0.5`}>
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-bold text-text-primary">{item.title}</h4>
+                        <p className="text-xs text-text-secondary mt-0.5 leading-relaxed">{item.desc}</p>
+                      </div>
+                    </div>
+                    <span className="hidden sm:inline-block text-[10px] font-mono text-text-muted bg-bg-primary/60 px-2 py-0.5 rounded-md border border-white/[0.06] shrink-0">
+                      {item.tag}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </div>
 

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Shield, Sparkles, Eye, BarChart3, AppWindow, CheckCircle2, Clock, Smartphone } from 'lucide-react';
 
@@ -16,6 +16,10 @@ export function PhoneMockup({
   showControls = true,
 }: PhoneMockupProps) {
   const [activeScreen, setActiveScreen] = useState<ScreenState>(initialScreen);
+
+  useEffect(() => {
+    setActiveScreen(initialScreen);
+  }, [initialScreen]);
 
   return (
     <div className="flex flex-col items-center">
@@ -106,25 +110,43 @@ export function PhoneMockup({
           {activeScreen === 'counter' && (
             <div className="flex-1 relative bg-[#12100B] overflow-hidden flex flex-col justify-between p-4">
               {/* Simulated Feed Background */}
-              <div className="absolute inset-0 opacity-40 bg-gradient-to-b from-[#1E1C15] via-[#0D0C09] to-[#171510] flex flex-col justify-between p-4 pointer-events-none">
-                <div className="w-full h-8 bg-surface-raised/40 rounded-lg"></div>
-                <div className="w-full h-40 bg-surface-primary/40 rounded-xl border border-surface-border/40"></div>
-                <div className="w-3/4 h-6 bg-surface-raised/30 rounded"></div>
+              <div className="absolute inset-0 opacity-60 bg-gradient-to-b from-[#1E1C15] via-[#0D0C09] to-[#171510] flex flex-col justify-between p-4 pointer-events-none">
+                <div className="flex items-center justify-between border-b border-white/[0.06] pb-2">
+                  <div className="flex items-center gap-2">
+                    <div className="w-5 h-5 rounded-full bg-sage/20 border border-sage/30" />
+                    <div className="w-20 h-2.5 bg-white/15 rounded-full" />
+                  </div>
+                  <div className="text-[9px] font-mono text-text-muted">Protected Feed</div>
+                </div>
+                <div className="w-full h-44 bg-surface-primary/50 rounded-2xl border border-white/[0.06] p-3 flex flex-col justify-end space-y-2">
+                  <div className="w-2/3 h-2.5 bg-white/20 rounded-full" />
+                  <div className="w-1/2 h-2 bg-white/10 rounded-full" />
+                </div>
+                <div className="w-full h-16 bg-surface-primary/35 rounded-xl border border-white/[0.05] p-2.5 flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-sand/15 border border-sand/20 shrink-0" />
+                  <div className="space-y-1.5 flex-1">
+                    <div className="w-3/4 h-2 bg-white/15 rounded-full" />
+                    <div className="w-1/2 h-1.5 bg-white/10 rounded-full" />
+                  </div>
+                </div>
               </div>
 
-              {/* FLOATING SHIELD COUNTER OVERLAY (🛡️ 34) */}
-              <div className="relative z-20 self-end mt-4 px-3 py-1.5 rounded-full bg-bg-primary/95 border border-sage/60 shadow-glow-sage backdrop-blur-md flex items-center gap-2 animate-pulse">
-                <div className="relative w-4 h-4 rounded-full overflow-hidden">
-                  <Image src="/brand/scrollshield-icon-32.png" alt="Icon" fill className="object-cover" />
+              {/* FLOATING SHIELD COUNTER OVERLAY */}
+              <div className="relative z-20 self-end mt-3 px-3 py-1.5 rounded-full bg-bg-primary/95 border border-sage/50 shadow-glow-sage backdrop-blur-md flex items-center gap-2">
+                <div className="relative w-4 h-4 rounded-full overflow-hidden border border-sage/40">
+                  <Image src="/brand/scrollshield-icon-32.png" alt="ScrollShield" fill className="object-cover" />
                 </div>
                 <span className="font-mono font-bold text-xs text-text-primary">34</span>
                 <span className="text-[9px] uppercase font-mono text-sage tracking-widest">scrolls</span>
               </div>
 
-              <div className="relative z-20 bg-surface-primary/95 backdrop-blur-md p-4 rounded-2xl border border-surface-border">
-                <div className="text-xs font-bold text-text-primary mb-1">Floating Counter Overlay</div>
+              <div className="relative z-20 bg-surface-primary/95 backdrop-blur-md p-4 rounded-2xl border border-surface-border shadow-card-surface">
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-xs font-bold text-text-primary">Floating Counter Overlay</span>
+                  <span className="text-[9px] font-mono text-sage px-1.5 py-0.5 rounded bg-sage/10 border border-sage/20">Live Pill</span>
+                </div>
                 <div className="text-[11px] text-text-secondary leading-relaxed">
-                  Real-time 🛡️ scroll badge floating quietly over protected feeds so you remain aware without leaving your app.
+                  Real-time scroll badge floating quietly over protected feeds so you remain aware without leaving your app.
                 </div>
               </div>
             </div>
@@ -242,10 +264,10 @@ export function PhoneMockup({
 
       {/* Screen Switcher Controls */}
       {showControls && (
-        <div className="mt-6 flex flex-wrap justify-center gap-1.5 p-1.5 rounded-2xl bg-surface-primary border border-surface-border max-w-md">
+        <div className="mt-6 flex flex-wrap justify-center gap-1.5 p-1.5 rounded-2xl bg-surface-primary border border-surface-border max-w-md shadow-card-surface">
           {[
             { id: 'home', label: 'Home', icon: Smartphone },
-            { id: 'counter', label: 'Floating 🛡️', icon: Shield },
+            { id: 'counter', label: 'Counter', icon: Shield },
             { id: 'perspective', label: 'Check-In', icon: Sparkles },
             { id: 'insights', label: 'Insights', icon: BarChart3 },
             { id: 'widget', label: 'Widget', icon: AppWindow },
@@ -255,6 +277,8 @@ export function PhoneMockup({
             return (
               <button
                 key={tab.id}
+                type="button"
+                aria-pressed={active}
                 onClick={() => setActiveScreen(tab.id as ScreenState)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5 ${
                   active

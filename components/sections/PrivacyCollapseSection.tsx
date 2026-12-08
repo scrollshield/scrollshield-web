@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useRef, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Shield, Lock, EyeOff, ServerOff, Cpu } from 'lucide-react';
+import { Lock, ServerOff, Cpu, ShieldCheck } from 'lucide-react';
+import { getPrefersReducedMotion } from '@/lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,6 +13,8 @@ export function PrivacyCollapseSection() {
   const shieldSvgRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
+    if (getPrefersReducedMotion()) return;
+
     const ctx = gsap.context(() => {
       const shield = shieldSvgRef.current;
       if (!shield) return;
@@ -62,55 +64,73 @@ export function PrivacyCollapseSection() {
               ScrollShield does not inspect post content, read message text, record your screen, or transmit feed telemetry to remote cloud servers.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-2">
-              <div className="p-4 rounded-2xl bg-surface-primary border border-surface-border space-y-2">
-                <div className="flex items-center gap-2 font-bold text-text-primary">
-                  <Cpu className="w-4 h-4 text-sage" />
-                  <span>Local Accessibility Engine</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-2 text-left">
+              <div className="card-surface p-5 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 font-bold text-text-primary">
+                    <Cpu className="w-4 h-4 text-sage" />
+                    <span>Local Accessibility Engine</span>
+                  </div>
+                  <span className="text-[10px] font-mono text-sage bg-sage/10 px-2 py-0.5 rounded border border-sage/20">In-Memory</span>
                 </div>
-                <p className="text-text-muted leading-relaxed">
+                <p className="text-text-secondary leading-relaxed">
                   Processes scroll gestures directly inside Android Accessibility service memory.
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-surface-primary border border-surface-border space-y-2">
-                <div className="flex items-center gap-2 font-bold text-text-primary">
-                  <ServerOff className="w-4 h-4 text-sand" />
-                  <span>Zero Cloud Server Connections</span>
+              <div className="card-surface p-5 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 font-bold text-text-primary">
+                    <ServerOff className="w-4 h-4 text-sand" />
+                    <span>Zero Cloud Server Connections</span>
+                  </div>
+                  <span className="text-[10px] font-mono text-sand bg-sand/10 px-2 py-0.5 rounded border border-sand/20">Air-Gapped</span>
                 </div>
-                <p className="text-text-muted leading-relaxed">
+                <p className="text-text-secondary leading-relaxed">
                   No user accounts, no analytics tracking, and no external API requests.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right Visual Column: Shield Boundary Particle Sealing Graphic */}
+          {/* Right Visual Column: Shield Boundary Card */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-80 h-96 rounded-3xl bg-surface-primary border border-surface-border p-6 flex flex-col items-center justify-center text-center space-y-6 shadow-2xl">
-              
+            <div className="card-preview relative w-full max-w-[330px] p-6 sm:p-7 flex flex-col items-center justify-between text-center space-y-6">
+              <div className="w-full flex items-center justify-between text-[10px] font-mono text-text-muted border-b border-white/[0.06] pb-3">
+                <span className="flex items-center gap-1.5 text-sage">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  SANDBOX BOUNDARY
+                </span>
+                <span>INTERNET: NONE</span>
+              </div>
+
               {/* SVG Animated Shield Outline */}
-              <div className="relative w-36 h-36 flex items-center justify-center">
+              <div className="relative w-36 h-36 flex items-center justify-center my-2">
                 <svg
                   ref={shieldSvgRef}
                   className="absolute inset-0 w-full h-full text-sage"
                   viewBox="0 0 100 100"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="3"
+                  strokeWidth="2.5"
                 >
                   <path d="M50 5 L90 20 V50 C90 75 50 95 50 95 C50 95 10 75 10 50 V20 Z" />
                 </svg>
 
                 {/* Center Lock Badge */}
-                <div className="w-16 h-16 rounded-2xl bg-surface-secondary border border-surface-border flex items-center justify-center text-sand shadow-glow-sand">
-                  <Lock className="w-8 h-8" />
+                <div className="w-16 h-16 rounded-2xl bg-surface-secondary border border-sand/30 flex items-center justify-center text-sand shadow-glow-sand">
+                  <Lock className="w-7 h-7" />
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <div className="text-sm font-bold text-text-primary">Local Storage Boundary</div>
-                <div className="text-xs font-mono text-sage">On-Device Encrypted Storage</div>
+              <div className="card-inset w-full p-3.5 space-y-1 text-left">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-text-primary">Local Storage Boundary</span>
+                  <span className="text-[10px] font-mono text-sage">Verified</span>
+                </div>
+                <div className="text-[11px] font-mono text-text-secondary">
+                  App-private Android SQLite / SharedPreferences
+                </div>
               </div>
 
             </div>

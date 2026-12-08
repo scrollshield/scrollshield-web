@@ -28,20 +28,25 @@ export function WidgetSection() {
 
             <div className="space-y-3 pt-2">
               {[
-                { title: 'Daily Forward Scrolls', desc: 'Track aggregate swipe counts across all protected apps.', icon: BarChart2 },
-                { title: 'Protected Time', desc: 'See total time spent under active attention protection.', icon: ShieldCheck },
-                { title: 'Protection State Indicator', desc: 'Instant visual status showing when protection is active, on break, or in focus mode.', icon: LayoutGrid },
+                { title: 'Daily Forward Scrolls', desc: 'Track aggregate swipe counts across all protected apps.', metric: '42 today', icon: BarChart2 },
+                { title: 'Protected Time', desc: 'See total time spent under active attention protection.', metric: '18m 40s', icon: ShieldCheck },
+                { title: 'Protection State Indicator', desc: 'Instant visual status showing when protection is active, on break, or in focus mode.', metric: 'Active', icon: LayoutGrid },
               ].map((item, idx) => {
                 const Icon = item.icon;
                 return (
-                  <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-surface-primary border border-surface-border">
-                    <div className="w-8 h-8 rounded-lg bg-surface-secondary border border-surface-border flex items-center justify-center text-sage shrink-0 mt-0.5">
-                      <Icon className="w-4 h-4" />
+                  <div key={idx} className="card-surface p-4 flex items-start justify-between gap-4 hover:border-sage/35 transition-colors">
+                    <div className="flex items-start gap-3.5">
+                      <div className="w-9 h-9 rounded-xl bg-surface-secondary border border-white/[0.08] flex items-center justify-center text-sage shrink-0 mt-0.5">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-bold text-text-primary">{item.title}</h4>
+                        <p className="text-xs text-text-secondary mt-0.5 leading-relaxed">{item.desc}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="text-sm font-bold text-text-primary">{item.title}</h4>
-                      <p className="text-xs text-text-secondary">{item.desc}</p>
-                    </div>
+                    <span className="hidden sm:inline-block text-[10px] font-mono text-sage bg-sage/10 px-2 py-0.5 rounded-md border border-sage/20 shrink-0">
+                      {item.metric}
+                    </span>
                   </div>
                 );
               })}

@@ -24,7 +24,7 @@ export default function SecurityPage() {
         />
 
         {/* Official Google Play Listing Card */}
-        <div className="bg-surface-primary p-6 md:p-8 rounded-3xl border border-surface-border space-y-4 shadow-card-raised">
+        <div className="card-preview p-6 md:p-8 space-y-4">
           <div className="flex items-center justify-between border-b border-surface-border pb-3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-surface-secondary border border-surface-border flex items-center justify-center p-2 shrink-0">
@@ -55,41 +55,47 @@ export default function SecurityPage() {
               ScrollShield is officially registered under Android package ID <code className="font-mono text-sage">{SCROLLSHIELD_RELEASE.packageName}</code>. When published on Google Play, updates are verified and distributed directly by Google Play Services.
             </p>
             
-            <div className="p-3 rounded-xl bg-bg-primary font-mono text-xs text-text-primary border border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 break-all">
+            <div className="card-inset p-3 font-mono text-xs text-text-primary flex flex-col sm:flex-row sm:items-center justify-between gap-2 break-all">
               <span className="text-text-muted">Official Store Listing:</span>
-              <a
-                href={PLAY_STORE.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sage hover:underline flex items-center gap-1 font-semibold"
-              >
-                <span>{PLAY_STORE.url}</span>
-                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-              </a>
+              {PLAY_STORE.state === 'LIVE' ? (
+                <a
+                  href={PLAY_STORE.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sage hover:underline flex items-center gap-1 font-semibold"
+                >
+                  <span>{PLAY_STORE.url}</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                </a>
+              ) : (
+                <span className="text-text-secondary">
+                  {SCROLLSHIELD_RELEASE.packageName} (Listing Coming Soon)
+                </span>
+              )}
             </div>
           </div>
         </div>
 
-        <div className="bg-surface-primary p-6 md:p-10 rounded-3xl border border-surface-border space-y-6 text-sm text-text-secondary leading-relaxed">
+        <div className="card-preview p-6 md:p-10 space-y-6 text-sm text-text-secondary leading-relaxed">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
-            <div className="p-4 rounded-2xl bg-surface-secondary border border-surface-border space-y-1">
+            <div className="card-inset p-4 space-y-1">
               <span className="text-text-muted">Official Distribution Domain</span>
               <div className="text-text-primary font-bold text-sm">{SCROLLSHIELD_RELEASE.officialDomain}</div>
             </div>
-            <div className="p-4 rounded-2xl bg-surface-secondary border border-surface-border space-y-1">
+            <div className="card-inset p-4 space-y-1">
               <span className="text-text-muted">Official Package ID</span>
               <div className="text-sage font-bold text-sm">{SCROLLSHIELD_RELEASE.packageName}</div>
             </div>
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-text-primary">Cryptographic Release Signing</h3>
+            <h3 className="text-lg font-bold text-text-primary">APK Signature & Checksum Verification</h3>
             <p>
-              Every production APK binary distributed on scrollshield.peerlynk.com is cryptographically release-signed using our official RSA release key. This ensures Android verifies the package signature before allowing updates.
+              Every APK binary distributed on scrollshield.peerlynk.com is cryptographically signed (APK Signature Scheme v2) and published with its exact SHA-256 file checksum and APK signer certificate SHA-256 digest (<code className="font-mono text-xs text-text-primary">{SCROLLSHIELD_RELEASE.signingCertificateSha256}</code>).
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-surface-raised border border-surface-border flex items-center justify-between text-xs font-mono">
+          <div className="card-inset p-4 flex items-center justify-between text-xs font-mono">
             <span>Want to verify your downloaded APK binary?</span>
             <Link href="/verify-download" className="text-sage hover:underline font-bold">
               Verification Guide →

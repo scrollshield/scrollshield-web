@@ -30,11 +30,15 @@ export function FAQPreviewSection() {
             return (
               <div
                 key={item.id}
-                className="bg-surface-primary rounded-2xl border border-surface-border overflow-hidden transition-colors"
+                className={`card-surface overflow-hidden transition-colors ${
+                  isOpen ? 'border-sage/40' : 'hover:border-sage/30'
+                }`}
               >
                 <button
+                  type="button"
+                  aria-expanded={isOpen}
                   onClick={() => toggle(item.id)}
-                  className="w-full text-left p-5 font-medium text-text-primary flex items-center justify-between gap-4 hover:text-sage transition-colors"
+                  className="w-full text-left p-5 font-medium text-text-primary flex items-center justify-between gap-4 hover:text-sage transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sage"
                 >
                   <span className="text-base font-semibold">{item.question}</span>
                   <ChevronDown
@@ -45,7 +49,7 @@ export function FAQPreviewSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 text-sm text-text-secondary leading-relaxed border-t border-surface-border/40 pt-3 animate-in fade-in duration-150">
+                  <div className="px-5 pb-5 text-sm text-text-secondary leading-relaxed border-t border-surface-border/40 pt-3.5 animate-in fade-in duration-150">
                     {item.answer}
                   </div>
                 )}
@@ -57,10 +61,10 @@ export function FAQPreviewSection() {
         <div className="mt-10 text-center">
           <Link
             href="/faq"
-            className="inline-flex items-center gap-2 text-xs font-mono text-sage hover:underline"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-primary border border-surface-border hover:border-sage/40 text-xs font-mono text-sage transition-colors"
           >
             <HelpCircle className="w-4 h-4" />
-            <span>View all 18 Frequently Asked Questions →</span>
+            <span>View all {FAQ_DATA.length} Frequently Asked Questions →</span>
           </Link>
         </div>
 
