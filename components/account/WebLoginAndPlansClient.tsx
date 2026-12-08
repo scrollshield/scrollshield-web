@@ -13,7 +13,11 @@ import {
   UserCheck,
   AlertCircle,
 } from 'lucide-react';
-import { getInitialBackendBaseUrl, resolveBackendBaseUrl } from '@/lib/backendUrl';
+import {
+  getInitialBackendBaseUrl,
+  isRunningLocally,
+  resolveBackendBaseUrl,
+} from '@/lib/backendUrl';
 
 interface Entitlement {
   status: 'TRIAL_PENDING' | 'TRIAL_ACTIVE' | 'PRO_ACTIVE' | 'EXPIRED';
@@ -129,7 +133,11 @@ export function WebLoginAndPlansClient() {
           );
         }
       } catch {
-        setErrorMsg(`Cannot connect to ScrollShield backend at ${clean}.`);
+        setErrorMsg(
+          isRunningLocally()
+            ? `Cannot connect to local backend (${clean}). Make sure scrollshield-backend is running.`
+            : 'Unable to reach ScrollShield server right now. Server may be waking up — please retry in a few seconds.',
+        );
       } finally {
         setLoadingAccount(false);
       }
@@ -151,8 +159,9 @@ export function WebLoginAndPlansClient() {
     setSuccessMsg('');
     setBusy(true);
     try {
-      const clean = apiBase.trim().replace(/\/+$/, '');
-      const res = await fetch(`${clean}/api/auth/email/request-otp`, {
+      const resolvedBase = (await resolveBackendBaseUrl()).trim().replace(/\/+$/, '');
+      setApiBase(resolvedBase);
+      const res = await fetch(`${resolvedBase}/api/auth/email/request-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim() }),
@@ -166,7 +175,11 @@ export function WebLoginAndPlansClient() {
         setSuccessMsg('6-digit verification code sent to your email.');
       }
     } catch {
-      setErrorMsg(`Cannot reach backend at ${apiBase}. Make sure scrollshield-backend is running.`);
+      setErrorMsg(
+        isRunningLocally()
+          ? `Cannot reach local backend (${apiBase}). Make sure scrollshield-backend is running.`
+          : 'Unable to reach ScrollShield server right now. Server may be waking up — please retry in a few seconds.',
+      );
     } finally {
       setBusy(false);
     }
@@ -321,22 +334,9 @@ export function WebLoginAndPlansClient() {
                       value={email}
                       onChange={e => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-bg-primary border border-surface-border text-sm text-text-primary"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-bg-primary border border-surface-border text-sm text-text-primary focus:outline-none focus:border-sage/70"
                     />
                   </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono text-text-muted mb-1.5">
-                    Backend Server URL
-                  </label>
-                  <input
-                    type="url"
-                    required
-                    value={apiBase}
-                    onChange={e => setApiBase(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl bg-bg-primary border border-surface-border text-xs font-mono text-text-secondary"
-                  />
                 </div>
 
                 <button
